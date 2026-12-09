@@ -256,7 +256,7 @@ function renderBedrock(){
 function tr(k){return (translations[lang]&&translations[lang][k])||translations.en[k]||k}
 function renderVersions(){var root=document.getElementById("versionsGrid");root.innerHTML="";targets.forEach(function(v){var card=document.createElement("article");card.className="version";card.innerHTML='<div><div class="vtop"><div class="vnum">'+v[0]+'</div><span class="vtag">'+v[2]+'</span></div><div class="vmeta"><span>'+tr("runtime")+' '+v[1]+'</span><span>Fabric</span></div></div><div class="vstate"><span class="dot"></span>'+tr(v[3]?"build":"rebuild")+'</div>';root.appendChild(card)})}
 function normalizeSearch(value){
- return String(value||"").toLowerCase().replace(/minecraft|edition|java|bedrock/g," ").replace(/[^a-z0-9.]+/g," ").trim().replace(/\\s+/g," ");
+ return String(value||"").toLowerCase().replace(/minecraft|edition|java|bedrock/g," ").replace(/[^a-z0-9.]+/g," ").trim().replace(/\s+/g," ");
 }
 function renderSearch(query){
  var root=document.getElementById("versionSearchResults");
@@ -309,7 +309,8 @@ function applyLanguage(){document.documentElement.lang=lang;document.querySelect
 document.getElementById("lang").addEventListener("click",function(){lang=lang==="en"?"ru":"en";applyLanguage()});
 document.getElementById("menu").addEventListener("click",function(){document.getElementById("links").classList.toggle("open")});
 document.querySelectorAll("#links a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("links").classList.remove("open")})});
-document.getElementById("year").textContent=new Date().getFullYear();renderVersions();renderLoaders();renderBedrock();\ndocument.getElementById("versionSearch").addEventListener("input",function(){renderSearch(this.value)});renderSearch("");
+document.getElementById("year").textContent=new Date().getFullYear();renderVersions();renderLoaders();renderBedrock();
+document.getElementById("versionSearch").addEventListener("input",function(){renderSearch(this.value)});renderSearch("");
 fetch("https://api.github.com/repos/RansomError/hush-below-site/releases?per_page=12").then(function(r){if(!r.ok)throw new Error("api");return r.json()}).then(function(list){
 var root=document.getElementById("releaseList");root.innerHTML="";
 if(!Array.isArray(list)||!list.length){renderPrivateArtifacts();return}
